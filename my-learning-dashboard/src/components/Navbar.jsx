@@ -2,8 +2,8 @@
 function Navbar() {
   return (
     <nav>
-      <h2>My Learning Dashboard</h2>
-      <p>Track your learning journey</p><br />
+      <h1 style={{ color: 'black' }}>My Shopping Cart</h1>
+      <p style={{ fontStyle: 'italic' }}>Track your shopping journey</p><br />
     </nav>
   );
 }

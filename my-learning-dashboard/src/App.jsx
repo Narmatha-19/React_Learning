@@ -60,15 +60,17 @@
 // export default App;
 
 //Enhanced version with array and mapping function
-
+import { useState } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import LearningCard from "./components/LearningCard";
 
 import ProductList from "./components/ProductList";
 
+
 function App() {
 
+/*
   const subjects = [
     {
       title: "React",
@@ -95,7 +97,7 @@ function App() {
       description: "Learning database management with SQL.",
       buttonText: "Start Learning"
     }
-  ];
+  ];*/
 
   // Shopping products data
   const products = [
@@ -129,12 +131,40 @@ function App() {
     }
   ];
 
+  const [cart, setCart] = useState([]);
+  console.log(cart);
+  // changed: derive the displayed cart count from current cart state.
+  const totalItems = cart.reduce(
+    (total, item) => total + item.quantity, 0
+  );
+
+  function addToCart(product) {
+
+  setCart(prevCart => {
+    const existingProduct = prevCart.find(
+      item => item.id === product.id
+    );
+
+    if (existingProduct) {
+      return prevCart.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+
+    return [...prevCart, { ...product, quantity: 1 }];
+  });
+}
+
 
   return (
     <>
       <Navbar />
+    
 
-      <div className="dashboard">
+     {/* <div className="dashboard">
 
         {subjects.map((subject) => (
           <LearningCard
@@ -144,12 +174,21 @@ function App() {
           />
         ))}
 
-      </div>
+      </div> */}
+      
       {/* shopping cart */}
+      <h2 style={{ color: 'green' }}>🛒 Cart Items: {totalItems}</h2>
       <main>
-        <h1>Explore Products</h1>
+        <h1 style={{color: 'blue'}}>Explore Products</h1>
+        
 
-        <ProductList products={products} />
+        <ProductList products={products} 
+        onAddToCart={addToCart}
+
+        
+        />
+        
+        
 
       </main>
     </>

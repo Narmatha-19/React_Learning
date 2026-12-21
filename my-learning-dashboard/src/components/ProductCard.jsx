@@ -1,6 +1,8 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
+
   return (
     <div className="product-card">
+
       <div className="product-image">
         {product.icon}
       </div>
@@ -11,7 +13,10 @@ function ProductCard({ product }) {
 
       <h4>₹{product.price}</h4>
 
-      <button>Add to Cart</button>
+      <button onClick={() => onAddToCart(product)}>
+        Add to Cart
+      </button>
+
     </div>
   );
 }
