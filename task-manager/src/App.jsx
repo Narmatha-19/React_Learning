@@ -34,7 +34,9 @@
 // export default App;
 
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import useCounter from "./hooks/useCounter";
+import useTasks from "./hooks/useTasks";
 
 function App() {
 
@@ -63,6 +65,14 @@ function App() {
 
   const [taskName, setTaskName] = useState("");
 
+  useEffect(() => {
+  document.title = "Student Task Manager";
+}, []);
+
+useEffect(() => {
+  console.log("Tasks updated:", tasks);
+}, [tasks]);
+
   function toggleStatus(id) {
   setTasks(prevTasks =>
     prevTasks.map(task =>
@@ -82,21 +92,78 @@ function deleteTask(id) {
   const addTask = (event) => {
   event.preventDefault();
 
-  console.log(taskName);
+  if (taskName.trim() === "") {
+    setError("Task name cannot be empty.");
+    return;
+  }
+
+  if (taskName.trim().length < 3) {
+    setError("Task name must contain at least 3 characters.");
+    return;
+  }
+
+  if (taskName.trim().length > 100) {
+    setError("Task name cannot exceed 100 characters.");
+    return;
+  }
+
+  setError("");
+
+  const newTask = {
+  id: Date.now(),
+  name: taskName.trim(),
+  completed: false
 };
+
+    setTasks((previousTasks) => [
+      ...previousTasks,
+      newTask
+    ]);
+
+    setTaskName("");
+};
+
+const [error, setError] = useState("");
+
+const { count, increment, decrement } = useCounter();
+const inputRef = useRef(null);
+const [seconds, setSeconds] = useState(0);
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    setSeconds((previous) => previous + 1);
+  }, 1000);
+
+  return () => {
+    clearInterval(timer);
+  };
+}, []);
+
 
   return (
     <div className="app">
 
       <h1>Student Task Manager</h1>
 
+      <p>Session Time: {seconds} seconds</p>
       <form onSubmit={addTask}>
-      <input
+      <input className={error ? "task-input input-error" : "task-input"}
+      ref={inputRef}
         type="text"
         placeholder="Enter a task"
         value={taskName}
-        onChange={(event) => setTaskName(event.target.value)}
+        onChange={(event) =>{ setTaskName(event.target.value),setError("");
+        inputRef.current.focus();
+        }
+        
+      }
+        
       />
+      {error && (
+        <p className="error-message">
+        {error}
+        </p>
+      )}
 
       <button type="submit" className="add-btn">Add Task</button>
       </form>
@@ -153,7 +220,17 @@ function deleteTask(id) {
   </div>
 ))}
 
+ <div>
+      <h2>{count}</h2>
+
+      <button onClick={increment} className="increase_count">Increase</button>
+
+      <button onClick={decrement} className="decrease_count">Decrease</button>
     </div>
+
+  </div>
+
+    
   );
 }
 

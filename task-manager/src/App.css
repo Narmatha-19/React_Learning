@@ -156,6 +156,7 @@ body {
   font-size: 16px;
   outline: none;
   margin-right: 50px;
+  align-items: center;
 }
 
 .task-input:focus {
@@ -177,4 +178,29 @@ body {
 .add-btn:hover {
   background-color: #4338ca;
   transform: translateY(-2px);
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: -10px;
+  margin-bottom: 15px;
+  padding-top: 30px;
+  align-items: center;
+}
+
+.input-error {
+  border-color: #dc2626;
+}
+
+.input-error:focus {
+  border-color: #dc2626;
+}
+
+.increase_count{
+  margin-right: 15px;
+}
+.decrease_count{
+  margin-left: 15px;
 }
